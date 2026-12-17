@@ -1,0 +1,13 @@
+{
+  "routes": [
+    { "path": "/", "title": "Trading Dashboard" },
+    { "path": "/risk", "title": "Risk Calculator" },
+    { "path": "/position", "title": "Position Size Calculator" },
+    { "path": "/pnl", "title": "Profit & Loss Calculator" },
+    { "path": "/journal", "title": "Trading Journal" },
+    { "path": "/monthly", "title": "Monthly Performance" },
+    { "path": "/stats", "title": "Statistics" },
+    { "path": "/compounding", "title": "Compounding" },
+    { "path": "/settings", "title": "Account Settings" }
+  ]
+}

@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+@theme inline { --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card); --color-card-foreground: var(--card-foreground); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring); --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground); --radius-lg: 14px; --radius-md: 10px; --radius-sm: 7px; }
+:root { --background:#08111f; --foreground:#edf4ff; --card:#101d30; --card-foreground:#edf4ff; --muted:#14263d; --muted-foreground:#8ea4bd; --primary:#e9b949; --primary-foreground:#161006; --accent:#163956; --accent-foreground:#d9f5ff; --border:#203651; --input:#172b43; --ring:#32c9e6; --green:#2bd897; --red:#ff6b7a; --cyan:#35c8e4; --sidebar:#091523; }
+* { box-sizing:border-box; border-color:var(--border); }
+body { margin:0; min-width:0; overflow-x:hidden; background:radial-gradient(circle at 85% -10%, rgba(35,116,151,.18), transparent 32%), var(--background); color:var(--foreground); font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+button,input,select,textarea { font:inherit; max-width:100%; } button { cursor:pointer; }
+.card { background:linear-gradient(145deg, rgba(16,29,48,.98), rgba(11,23,39,.98)); border:1px solid var(--border); border-radius:14px; box-shadow:0 14px 32px rgba(0,0,0,.16); }
+.grid-bg { background-image:linear-gradient(rgba(74,117,151,.07) 1px, transparent 1px),linear-gradient(90deg, rgba(74,117,151,.07) 1px, transparent 1px); background-size:24px 24px; }
+::-webkit-scrollbar{width:8px;height:8px} ::-webkit-scrollbar-thumb{background:#24405d;border-radius:9px}
