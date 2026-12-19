@@ -13,6 +13,11 @@ COPY server ./server
 COPY shared ./shared
 COPY drizzle ./drizzle
 COPY components.json tsconfig.json vite.config.ts drizzle.config.ts ./
+
+# Public OAuth configuration required by Vite at build time
+ARG VITE_APP_ID
+ARG VITE_OAUTH_PORTAL_URL
+
 RUN pnpm run build
 
 FROM node:22-bookworm-slim AS runtime
