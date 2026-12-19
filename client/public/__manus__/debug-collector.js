@@ -126,6 +126,18 @@
     }
   }
 
+  function isInternalUrl(url) {
+    try {
+      var parsedUrl = new URL(String(url), window.location.href);
+      return (
+        parsedUrl.origin === window.location.origin &&
+        parsedUrl.pathname.indexOf("/__manus__/") === 0
+      );
+    } catch (e) {
+      return false;
+    }
+  }
+
   // ==========================================================================
   // Semantic UI Event Logging (agent-friendly)
   // ==========================================================================
@@ -462,7 +474,7 @@
     var method = init.method || (input && input.method) || "GET";
 
     // Don't intercept internal requests
-    if (url.indexOf("/__manus__/") === 0) {
+    if (isInternalUrl(url)) {
       return originalFetch(input, init);
     }
 
@@ -600,7 +612,7 @@
   XMLHttpRequest.prototype.open = function (method, url) {
     this._manusData = {
       method: (method || "GET").toUpperCase(),
-      url: url,
+      url: String(url),
       startTime: null,
     };
     return originalXHROpen.apply(this, arguments);
@@ -612,7 +624,7 @@
     if (
       xhr._manusData &&
       xhr._manusData.url &&
-      xhr._manusData.url.indexOf("/__manus__/") !== 0
+      !isInternalUrl(xhr._manusData.url)
     ) {
       xhr._manusData.startTime = Date.now();
       xhr._manusData.requestBody = body ? sanitizeValue(tryParseJson(body)) : null;
